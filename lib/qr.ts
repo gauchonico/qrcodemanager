@@ -125,15 +125,19 @@ async function addFrame(qrBuffer: Buffer, frameText: string, dark: string, light
       fill="${light}" text-anchor="middle" dominant-baseline="middle">${text}</text>
   </svg>`;
 
-  return sharp({
-    create: { width: framedWidth, height: framedHeight, channels: 4, background: light },
-  })
-    .composite([
-      { input: qrBuffer, top: margin, left: margin },
-      { input: Buffer.from(svgBand), top: QR_SIZE + margin, left: 0 },
-    ])
-    .png()
-    .toBuffer();
+  try {
+    return await sharp({
+      create: { width: framedWidth, height: framedHeight, channels: 4, background: light },
+    })
+      .composite([
+        { input: qrBuffer, top: margin, left: margin },
+        { input: Buffer.from(svgBand), top: QR_SIZE + margin, left: 0 },
+      ])
+      .png()
+      .toBuffer();
+  } catch {
+    return qrBuffer;
+  }
 }
 
 export async function generateBrandedQr(targetUrl: string, options: BrandedQrOptions = {}): Promise<Buffer> {
