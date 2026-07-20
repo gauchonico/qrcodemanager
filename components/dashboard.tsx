@@ -115,8 +115,13 @@ export function Dashboard({ initialLinks }: { initialLinks: LinkDTO[] }) {
         <QrPreviewDialog
           open={qrOpen}
           onOpenChange={setQrOpen}
+          link={qrLink}
           shortUrl={`${baseUrl}/${qrLink.slug}`}
-          slug={qrLink.slug}
+          onBrandingSaved={(updated) => {
+            setQrLink(updated);
+            setLinks((prev) => prev.map((l) => (l.id === updated.id ? updated : l)));
+            setToast({ type: "success", message: "QR branding saved" });
+          }}
         />
       )}
 

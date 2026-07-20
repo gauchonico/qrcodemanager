@@ -4,6 +4,10 @@ export interface LinkDTO {
   longUrl: string;
   title: string | null;
   clicks: number;
+  qrDarkColor: string | null;
+  qrLightColor: string | null;
+  qrLogoUrl: string | null;
+  qrFrameText: string | null;
   createdAt: string;
 }
 

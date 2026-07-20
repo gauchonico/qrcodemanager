@@ -12,6 +12,10 @@ async function getLinks(): Promise<LinkDTO[]> {
     longUrl: l.longUrl,
     title: l.title,
     clicks: l.clicks,
+    qrDarkColor: l.qrDarkColor,
+    qrLightColor: l.qrLightColor,
+    qrLogoUrl: l.qrLogoUrl,
+    qrFrameText: l.qrFrameText,
     createdAt: l.createdAt.toISOString(),
   }));
 }

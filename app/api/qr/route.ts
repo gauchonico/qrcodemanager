@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import QRCode from "qrcode";
+import { generateBrandedQr } from "@/lib/qr";
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -11,14 +11,11 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const buffer = await QRCode.toBuffer(url, {
-      type: "png",
-      width: 512,
-      margin: 2,
-      color: {
-        dark: "#065f46", // emerald-800
-        light: "#ffffff",
-      },
+    const buffer = await generateBrandedQr(url, {
+      dark: searchParams.get("dark"),
+      light: searchParams.get("light"),
+      logoUrl: searchParams.get("logoUrl"),
+      frameText: searchParams.get("frameText"),
     });
 
     const headers = new Headers({ "Content-Type": "image/png" });
@@ -28,6 +25,7 @@ export async function GET(request: NextRequest) {
 
     return new NextResponse(new Uint8Array(buffer), { headers });
   } catch (err) {
+    console.error(err);
     return NextResponse.json({ error: "Failed to generate QR code." }, { status: 500 });
   }
 }
