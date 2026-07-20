@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 150 20% 99%;
+    --foreground: 222 20% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 20% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 20% 12%;
+
+    --primary: 160 84% 30%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 150 20% 95%;
+    --secondary-foreground: 160 60% 15%;
+
+    --muted: 150 15% 95%;
+    --muted-foreground: 215 15% 45%;
+
+    --accent: 150 30% 92%;
+    --accent-foreground: 160 60% 15%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 15% 88%;
+    --input: 150 15% 88%;
+    --ring: 160 84% 30%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 222 25% 7%;
+    --foreground: 150 10% 92%;
+
+    --card: 222 22% 10%;
+    --card-foreground: 150 10% 92%;
+
+    --popover: 222 22% 10%;
+    --popover-foreground: 150 10% 92%;
+
+    --primary: 160 70% 42%;
+    --primary-foreground: 222 25% 7%;
+
+    --secondary: 222 18% 15%;
+    --secondary-foreground: 150 10% 92%;
+
+    --muted: 222 18% 15%;
+    --muted-foreground: 215 15% 65%;
+
+    --accent: 222 18% 17%;
+    --accent-foreground: 150 10% 92%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 18% 18%;
+    --input: 222 18% 18%;
+    --ring: 160 70% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Signature element: EKG / vital-sign pulse divider */
+.vital-line {
+  position: relative;
+  height: 40px;
+  width: 100%;
+  overflow: hidden;
+}
+.vital-line svg {
+  width: 200%;
+  height: 100%;
+  animation: vital-scroll 6s linear infinite;
+}
+@keyframes vital-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.grain-surface {
+  background-image: radial-gradient(hsl(var(--foreground) / 0.035) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { @apply bg-border rounded-full; }
